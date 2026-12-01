@@ -1,10 +1,5 @@
--- =====================================================
--- LIBRARY MANAGEMENT SYSTEM
--- PostgreSQL - Complete SQL Script
--- =====================================================
-
 -- 1. CREATE TABLES
--- =====================================================
+
 
 CREATE TABLE books (
     book_id SERIAL PRIMARY KEY,
@@ -47,7 +42,7 @@ CREATE TABLE borrowings (
 
 
 -- 2. INSERT SAMPLE DATA
--- =====================================================
+
 
 INSERT INTO books (title, isbn, published_year, total_copies, available_copies) VALUES
 ('The Alchemist','ISBN001',1988,5,5),
@@ -88,8 +83,7 @@ INSERT INTO borrowings (book_id, member_id, borrow_date, due_date, return_date) 
 (2,3,CURRENT_DATE-12,CURRENT_DATE-2,CURRENT_DATE-1);
 
 
--- 3. REQUIRED SQL QUERIES
--- =====================================================
+
 
 -- Books by a given author
 SELECT b.book_id, b.title, b.published_year, a.author_name
@@ -126,7 +120,7 @@ WHERE br.borrowing_id IS NULL;
 
 
 -- 4. CRUD EXAMPLES
--- =====================================================
+
 
 -- INSERT
 INSERT INTO members (full_name,email)
@@ -145,7 +139,7 @@ WHERE member_id=1;
 
 
 -- 5. BORROW TRANSACTION
--- =====================================================
+
 
 DO $$
 DECLARE
@@ -169,7 +163,6 @@ END $$;
 
 
 -- 6. RETURN TRANSACTION
--- =====================================================
 
 DO $$
 DECLARE
@@ -192,7 +185,6 @@ END $$;
 
 
 -- 7. OPTIMIZATION: BASELINE
--- =====================================================
 
 EXPLAIN ANALYZE
 SELECT borrowing_id,book_id,member_id,due_date
@@ -201,7 +193,6 @@ WHERE return_date IS NULL AND due_date<CURRENT_DATE;
 
 
 -- 8. CREATE PARTIAL INDEX
--- =====================================================
 
 CREATE INDEX idx_borrowings_overdue
 ON borrowings (due_date)
@@ -211,7 +202,6 @@ ANALYZE borrowings;
 
 
 -- 9. OPTIMIZATION: AFTER INDEX
--- =====================================================
 
 EXPLAIN ANALYZE
 SELECT borrowing_id,book_id,member_id,due_date
@@ -219,9 +209,6 @@ FROM borrowings
 WHERE return_date IS NULL AND due_date<CURRENT_DATE;
 
 
--- =====================================================
--- END OF LIBRARY MANAGEMENT SYSTEM SQL SCRIPT
--- =====================================================
 
 SELECT * FROM books;
 
